@@ -182,7 +182,7 @@ wheels = [
 
 [[package]]
 name = "authentikate"
-version = "6.1.0"
+version = "7.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
@@ -192,9 +192,9 @@ dependencies = [
     { name = "kante" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/fa/70/8896f014fb2d93f60395ec0d1b4d1921bede490025180ef6769221d2e9fa/authentikate-6.1.0.tar.gz", hash = "sha256:d370bdfe1decf1c566ddfd1c714ebc3962fc8ea78d2abf3739c0f6821734b0fc", size = 53014, upload-time = "2026-10-28T13:42:23.97Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/df/5a/9e40f7ac92a3199f65dd3496c6a775290365093a814f110924ad6e837620/authentikate-7.1.0.tar.gz", hash = "sha256:026e74da0e3f28e621a4fa6799f89df6b278e1e0d90d7d242142fe5945629850", size = 52427, upload-time = "2026-12-01T10:27:53.096Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/23/d8/d444bc60ba59199ca3f61736799b6331152ec0fd01e3e89345e93a94a96e/authentikate-6.1.0-py3-none-any.whl", hash = "sha256:02a63ef46be84b218f6f6d83a69366655a6b218d7e3343372f2addf2d3bd4300", size = 66236, upload-time = "2026-10-28T13:42:22.766Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/4b/d10e4d1fcb014cb5d457de4c5111d1a266dd9115451eb33b0773c3106c4c/authentikate-7.1.0-py3-none-any.whl", hash = "sha256:4a9e7ce0a1230047fc17281f853abc198a7a4b1e596a11ea3344038c86bf4117", size = 66278, upload-time = "2026-12-01T10:27:52.098Z" },
 ]
 
 [[package]]
@@ -1050,7 +1050,7 @@ wheels = [
 
 [[package]]
 name = "koherent"
-version = "4.1.0"
+version = "4.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "authentikate" },
@@ -1058,9 +1058,9 @@ dependencies = [
     { name = "django-simple-history" },
     { name = "kante" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d8/f0/f440d70aadace82a56d42e9dcc0b02240392b855f979909448c674c0c3da/koherent-4.1.0.tar.gz", hash = "sha256:918f99a9df789d687cb423f9431fa758b33a423bd7e5a6d014a72aa8dc985e38", size = 16601, upload-time = "2026-06-24T09:53:20.395Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5b/51/356747de843d4ded94a38ad198ca724223cc8d66a0462b4bf6f625e813de/koherent-4.4.0.tar.gz", hash = "sha256:10d2c4e9999bc36205ce700031b780003a3fcd7e6bc1df0f483bb24f836605a6", size = 18672, upload-time = "2026-12-01T10:29:01.877Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/23/4d4e733f3b638ada062e6f996307e50135605f99de8de4ef3715baafee24/koherent-4.1.0-py3-none-any.whl", hash = "sha256:c1c4c213d71dc8e7d06d9c5ae57700043314e39bcd506f00383029679244a521", size = 20981, upload-time = "2026-06-24T09:53:18.969Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/f6/4a9938dc6036b9d9ea5a24cfcdde47caa8cf6a6b55bfe8d77fb1481959c1/koherent-4.4.0-py3-none-any.whl", hash = "sha256:299ad72fef9075d653e12b218c71162f0e52b4224705295347e35e4ec4587d53", size = 24845, upload-time = "2026-12-01T10:29:01.034Z" },
 ]
 
 [[package]]
@@ -1128,7 +1128,7 @@ requires-dist = [
     { name = "aioredis", specifier = ">=2.0.1,<3" },
     { name = "arkitekt-datalayer", specifier = ">=3.1.0" },
     { name = "arkitekt-service", extras = ["telemetry"], specifier = ">=9.6.0" },
-    { name = "authentikate", specifier = ">=6.1" },
+    { name = "authentikate", specifier = ">=7.1" },
     { name = "boto3", specifier = ">=1.38.9" },
     { name = "channels-redis", specifier = ">=4.1.0,<5" },
     { name = "daphne", specifier = ">=4.0.0,<5" },
@@ -1140,7 +1140,7 @@ requires-dist = [
     { name = "duckdb", specifier = ">=1.2.2" },
     { name = "jsonpatch", specifier = "~=1.33" },
     { name = "kante", specifier = ">=2.1.1" },
-    { name = "koherent", specifier = ">4" },
+    { name = "koherent", specifier = ">=4.4" },
     { name = "psycopg", extras = ["binary"], specifier = ">=3" },
     { name = "pydantic-settings", extras = ["yaml"], specifier = ">=2.2" },
     { name = "pyjwt", specifier = ">=2.12.1" },
