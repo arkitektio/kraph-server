@@ -8,9 +8,9 @@ the same commit, and no installer has to learn of it.
 from __future__ import annotations
 
 from arkitekt_service.contract import (
-    DatabaseNeed,
     JSON,
     Contract,
+    DatabaseNeed,
     Description,
     Descriptor,
     Facts,
