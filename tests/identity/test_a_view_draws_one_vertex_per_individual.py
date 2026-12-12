@@ -226,6 +226,7 @@ async def test_a_rule_bound_property_folds_over_every_member(
             value=10.0,
             subject="peter",
             app_id="segmenter-v3",
+            asserted_at=BEFORE,
         )
         claims.measure(
             org,
@@ -235,6 +236,7 @@ async def test_a_rule_bound_property_folds_over_every_member(
             value=30.0,
             subject="peter",
             app_id="segmenter-v3",
+            asserted_at=BEFORE,
         )
         claims.measure(
             org,
@@ -244,6 +246,7 @@ async def test_a_rule_bound_property_folds_over_every_member(
             value=99.0,
             subject="peter",
             app_id="segmenter-v2",
+            asserted_at=BEFORE,
         )
         claims.same(org, a, b, "peter", asserted_at=BEFORE)
         graphs.rebuild(graph, table_projector)
