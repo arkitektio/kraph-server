@@ -8,6 +8,7 @@ the same commit, and no installer has to learn of it.
 from __future__ import annotations
 
 from arkitekt_service.contract import (
+    DatabaseNeed,
     JSON,
     Contract,
     Description,
@@ -310,7 +311,9 @@ contract = Contract(
         identifier="live.arkitekt.kraph",
         summary="The graph that ties samples, images and measurements together.",
         # The instance key signs the hook agent's reports and its reads of mikro's change feed.
+        # Its projection is a property graph (SQL/PGQ): only the hub's graph server has one.
         needs=Needs(
+            databases=[DatabaseNeed(name="main", requires=["property_graphs"])],
             scopes=SCOPES,
             roles=ROLES,
             storage=["media", "zarr", "bigfile"],
