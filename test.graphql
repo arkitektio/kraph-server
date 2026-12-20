@@ -1006,6 +1006,17 @@ type BigFileStore @key(fields: "id", resolvable: true) {
   bucket: String!
   key: String!
 
+  """The tier this store should be in"""
+  tier: StorageTier!
+
+  """
+  The tier its bytes are in now; differs from `tier` while a move is pending
+  """
+  placedTier: StorageTier!
+
+  """Until when a thawed copy of archived bytes is readable"""
+  thawedUntil: DateTime
+
   """
   The byte budget the upload grant advertised for this store. Advertised, not enforced: a session policy bounds what a credential may write, never how much, so a store may exceed this
   """
@@ -1015,16 +1026,21 @@ type BigFileStore @key(fields: "id", resolvable: true) {
   How many bytes this store actually holds, measured when its upload was finished. Null while unfinished, or for stores written before this was recorded
   """
   sizeBytes: ByteCount
-  originalFileName: String
-  contentType: String
 
   """
-  What the bytes are: the hex SHA-256 composite over parts cut at a size that follows from the file's size (`digestAlgorithm`). Two files with the same digest and size hold the same bytes. Null while it is owed
+  What the bytes are (`digestAlgorithm`): an object's SHA-256 composite over parts cut at a size that follows from its size, or a prefix store's SHA-256 over its objects' digests. Two stores with the same digest hold the same bytes. Null while it is owed
   """
   digest: String
 
-  """How `digest` was computed: `sha256-composite`"""
+  """How `digest` was computed: `sha256-composite` or `sha256-manifest`"""
   digestAlgorithm: String
+
+  """
+  When the digest became final: nothing can write to the store any more, and nothing changed since. Null while it could still change
+  """
+  digestFinalAt: DateTime
+  originalFileName: String
+  contentType: String
 
   """
   A fingerprint of the size and three windows of the file: what a client computes before uploading, to ask whether the file may already be stored. A candidate, not a proof
@@ -4079,6 +4095,17 @@ type MediaStore @key(fields: "id", resolvable: true) {
   bucket: String!
   key: String!
 
+  """The tier this store should be in"""
+  tier: StorageTier!
+
+  """
+  The tier its bytes are in now; differs from `tier` while a move is pending
+  """
+  placedTier: StorageTier!
+
+  """Until when a thawed copy of archived bytes is readable"""
+  thawedUntil: DateTime
+
   """
   The byte budget the upload grant advertised for this store. Advertised, not enforced: a session policy bounds what a credential may write, never how much, so a store may exceed this
   """
@@ -4088,6 +4115,19 @@ type MediaStore @key(fields: "id", resolvable: true) {
   How many bytes this store actually holds, measured when its upload was finished. Null while unfinished, or for stores written before this was recorded
   """
   sizeBytes: ByteCount
+
+  """
+  What the bytes are (`digestAlgorithm`): an object's SHA-256 composite over parts cut at a size that follows from its size, or a prefix store's SHA-256 over its objects' digests. Two stores with the same digest hold the same bytes. Null while it is owed
+  """
+  digest: String
+
+  """How `digest` was computed: `sha256-composite` or `sha256-manifest`"""
+  digestAlgorithm: String
+
+  """
+  When the digest became final: nothing can write to the store any more, and nothing changed since. Null while it could still change
+  """
+  digestFinalAt: DateTime
   originalFileName: String
   contentType: String
 
@@ -7312,6 +7352,14 @@ enum StandingTargetType {
   STRUCTURE
   METRIC
   COMMENT
+}
+
+"""How hot a store's bytes are kept."""
+enum StorageTier {
+  HOT
+  COOL
+  ARCHIVE
+  AUTO
 }
 
 """
