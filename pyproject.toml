@@ -32,7 +32,7 @@ dependencies = [
     "pyjwt>=2.12.1",
     "whitenoise>=6.6",
     "arkitekt-service[telemetry]>=10.3",
-    "arkitekt-datalayer>=3.1.0",
+    "arkitekt-datalayer>=4.1.0",
 ]
 
 [dependency-groups]

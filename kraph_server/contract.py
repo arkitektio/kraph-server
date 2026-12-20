@@ -360,9 +360,9 @@ contract = Contract(
         ),
         # Long-running, so never in `setup=`: it reads every byte it owes. The service serves
         # meanwhile; a file without a digest is simply not known yet.
-        "digest_bigfiles": Job(
-            ("digest_bigfiles",),
-            "Hash the stored files whose digest is still owed, for duplicate detection",
+        "digest_stores": Job(
+            ("digest_stores",),
+            "Make stored data's digests final, and hash the stores whose digest is still owed",
         ),
         "restore_descriptors": Job(
             ("restore_descriptors",),
